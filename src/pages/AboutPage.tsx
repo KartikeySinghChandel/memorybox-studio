@@ -1,48 +1,30 @@
-import { useEffect, useRef } from 'react';
+import { useRef } from 'react';
 import { Link } from 'react-router-dom';
-import gsap from 'gsap';
 import { BRAND } from '../data/siteData';
 import { HairlineArrow } from '../components/HairlineArrow';
+import { usePageAnimations } from '../hooks/usePageAnimations';
 
 export function AboutPage() {
   const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.utils.toArray<HTMLElement>('[data-count]').forEach((el) => {
-        const target = Number(el.dataset.count || 0);
-        const suffix = el.dataset.suffix || '';
-        const counter = { val: 0 };
-        gsap.to(counter, {
-          val: target,
-          duration: 1.6,
-          ease: 'power2.out',
-          onUpdate: () => {
-            el.textContent = `${Math.round(counter.val)}${suffix}`;
-          },
-        });
-      });
-    }, ref);
-    return () => ctx.revert();
-  }, []);
+  usePageAnimations(ref);
 
   return (
     <div ref={ref} className="inner-page">
       <section className="inner-hero-band">
-        <p className="eyebrow">Meet the Artist</p>
-        <h1 className="mg-display-caps">
+        <p className="eyebrow page-enter-stagger">Meet the Artist</p>
+        <h1 className="mg-display-caps page-enter-stagger">
           Capturing moments,
           <br />
           creating memories.
         </h1>
-        <p className="inner-hero-lead">
+        <p className="inner-hero-lead page-enter-stagger">
           {BRAND.founder} — Founder &amp; Lead Photographer at MemoryBox Studio, based in
           Gwalior and capturing love stories across India.
         </p>
       </section>
 
       <section className="cinema-maison" style={{ paddingTop: 40 }}>
-        <div className="cinema-maison-portrait">
+        <div className="cinema-maison-portrait reveal-image">
           <div className="cinema-arch-outline" aria-hidden="true" />
           <img src="/images/hero-2.jpg" alt={BRAND.founder} />
           <p className="cinema-maison-credit">
@@ -57,10 +39,10 @@ export function AboutPage() {
             className="cinema-watermark-crest"
             aria-hidden="true"
           />
-          <p className="eyebrow">Hey friend!</p>
-          <h2 className="mg-display-caps">I&rsquo;m {BRAND.founder}</h2>
+          <p className="eyebrow reveal-text">Hey friend!</p>
+          <h2 className="mg-display-caps reveal-text">I&rsquo;m {BRAND.founder}</h2>
           <span className="mg-short-rule" aria-hidden="true" />
-          <p className="cinema-world-p">
+          <p className="cinema-world-p reveal-text">
             With years of experience and a passion for visual storytelling, I specialize in
             wedding, portrait, candid, and pre-wedding photography defined by light, warmth,
             and quiet elegance.

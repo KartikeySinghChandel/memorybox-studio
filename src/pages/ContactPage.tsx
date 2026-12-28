@@ -1,10 +1,13 @@
-import { FormEvent, useState } from 'react';
+import { FormEvent, useRef, useState } from 'react';
 import { Instagram, Mail, MapPin, Phone, Youtube } from 'lucide-react';
 import { BRAND } from '../data/siteData';
 import { HairlineArrow } from '../components/HairlineArrow';
+import { usePageAnimations } from '../hooks/usePageAnimations';
 
 export function ContactPage() {
+  const ref = useRef<HTMLDivElement>(null);
   const [submitted, setSubmitted] = useState(false);
+  usePageAnimations(ref);
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -12,22 +15,22 @@ export function ContactPage() {
   };
 
   return (
-    <div className="inner-page">
+    <div ref={ref} className="inner-page">
       <section className="inner-hero-band">
-        <p className="eyebrow">Begin a conversation</p>
-        <h1 className="mg-display-caps">
+        <p className="eyebrow page-enter-stagger">Begin a conversation</p>
+        <h1 className="mg-display-caps page-enter-stagger">
           Let&rsquo;s capture
           <br />
           your story.
         </h1>
-        <p className="inner-hero-lead">
+        <p className="inner-hero-lead page-enter-stagger">
           Share your wedding dates, destination, and vision with us. Based in Gwalior,
           MemoryBox Studio travels across India and beyond.
         </p>
       </section>
 
       <section className="enquiry-section" style={{ borderTop: 0, paddingTop: 10 }}>
-        <div className="inquiry-form">
+        <div className="inquiry-form reveal-image">
           {submitted ? (
             <div className="form-success">
               <p className="eyebrow">Thank you</p>
@@ -108,7 +111,7 @@ export function ContactPage() {
           )}
         </div>
 
-        <div className="contact-details-grid">
+        <div className="contact-details-grid reveal-text">
           <a href={`mailto:${BRAND.email}`} className="contact-detail-card">
             <Mail size={18} strokeWidth={1.3} />
             <span className="eyebrow">Write to us</span>

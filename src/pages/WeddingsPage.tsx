@@ -1,22 +1,25 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CRAFT_PILLARS, FAQS, GalleryPhoto, WEDDING_GALLERY } from '../data/siteData';
 import { HairlineArrow } from '../components/HairlineArrow';
 import { Lightbox } from '../components/Lightbox';
+import { usePageAnimations } from '../hooks/usePageAnimations';
 
 export function WeddingsPage() {
+  const ref = useRef<HTMLDivElement>(null);
   const [lightbox, setLightbox] = useState<GalleryPhoto | null>(null);
+  usePageAnimations(ref);
 
   return (
-    <div className="inner-page">
+    <div ref={ref} className="inner-page">
       <section className="inner-hero-band">
-        <p className="eyebrow">Wedding Photography &amp; Films</p>
-        <h1 className="mg-display-caps">
+        <p className="eyebrow page-enter-stagger">Wedding Photography &amp; Films</p>
+        <h1 className="mg-display-caps page-enter-stagger">
           Moments of meaning
           <br />
           and quiet joy.
         </h1>
-        <p className="inner-hero-lead">
+        <p className="inner-hero-lead page-enter-stagger">
           From intimate home ceremonies to grand multi-day destination weddings, MemoryBox
           Studio documents every ritual with light-filled elegance and genuine emotion.
         </p>
@@ -27,7 +30,7 @@ export function WeddingsPage() {
           {WEDDING_GALLERY.map((photo, idx) => (
             <figure
               key={photo.id}
-              className={idx === 2 || idx === 5 ? 'is-wide' : ''}
+              className={`reveal-image ${idx === 2 || idx === 5 ? 'is-wide' : ''}`}
             >
               <button
                 type="button"
@@ -63,7 +66,7 @@ export function WeddingsPage() {
         </header>
         <div className="home-attention-grid">
           {CRAFT_PILLARS.map((item) => (
-            <article key={item.numeral} className="home-attention-card">
+            <article key={item.numeral} className="home-attention-card reveal-text">
               <span className="mg-roman">{item.numeral}</span>
               <h3>{item.title}</h3>
               <p>{item.body}</p>
@@ -79,7 +82,7 @@ export function WeddingsPage() {
         </header>
         <div className="faq-list">
           {FAQS.map((item) => (
-            <details key={item.q} className="faq-item" name="weddings-faq">
+            <details key={item.q} className="faq-item reveal-text" name="weddings-faq">
               <summary>
                 <span>{item.q}</span>
                 <span className="faq-plus" aria-hidden="true">+</span>

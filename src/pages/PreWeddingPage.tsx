@@ -1,21 +1,24 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { GalleryPhoto, PREWEDDING_GALLERY, SERVICES_PILLARS } from '../data/siteData';
 import { HairlineArrow } from '../components/HairlineArrow';
 import { Lightbox } from '../components/Lightbox';
+import { usePageAnimations } from '../hooks/usePageAnimations';
 
 export function PreWeddingPage() {
+  const ref = useRef<HTMLDivElement>(null);
   const [lightbox, setLightbox] = useState<GalleryPhoto | null>(null);
+  usePageAnimations(ref);
 
   return (
-    <div className="inner-page">
+    <div ref={ref} className="inner-page">
       <section className="inner-hero-band">
-        <p className="eyebrow">Pre-Wedding Stories &amp; Portraits</p>
-        <h1 className="mg-display-caps">
+        <p className="eyebrow page-enter-stagger">Pre-Wedding Stories &amp; Portraits</p>
+        <h1 className="mg-display-caps page-enter-stagger">
           Before the vows,
           <br />a quiet poem.
         </h1>
-        <p className="inner-hero-lead">
+        <p className="inner-hero-lead page-enter-stagger">
           Relaxed, editorial pre-wedding shoots across Kashmir, Manali, Rishikesh, Delhi,
           Bhopal, and Gwalior — guided naturally so every frame feels effortlessly yours.
         </p>
@@ -26,7 +29,7 @@ export function PreWeddingPage() {
           {PREWEDDING_GALLERY.map((photo, idx) => (
             <figure
               key={photo.id}
-              className={idx === 2 || idx === 5 ? 'is-wide' : ''}
+              className={`reveal-image ${idx === 2 || idx === 5 ? 'is-wide' : ''}`}
             >
               <button
                 type="button"
@@ -63,7 +66,7 @@ export function PreWeddingPage() {
         </header>
         <div className="home-attention-grid">
           {SERVICES_PILLARS.map((item) => (
-            <article key={item.numeral} className="home-attention-card">
+            <article key={item.numeral} className="home-attention-card reveal-text">
               <span className="mg-roman">{item.numeral}</span>
               <h3>{item.title}</h3>
               <p>{item.body}</p>
