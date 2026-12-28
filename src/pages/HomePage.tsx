@@ -105,10 +105,16 @@ export function HomePage() {
     <div ref={ref}>
       {/* ── 01. CINEMA HERO (exact Maison MG luminous veil opening) ─────── */}
       <section className="home-scene cinema-hero" id="invitation">
-        <img
-          src={HERO_MEDIA.primary}
-          alt={HERO_MEDIA.posterAlt}
+        <video
           className="cinema-hero-bg"
+          src="/videos/hero-film.mp4"
+          poster={HERO_MEDIA.primary}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          aria-label="MemoryBox Studio bride and groom cinematic wedding film"
         />
         <div className="cinema-hero-veil" aria-hidden="true" />
 

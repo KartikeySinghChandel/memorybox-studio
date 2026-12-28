@@ -1936,30 +1936,30 @@ button {
 
 .cinema-hero-bg {
   position: absolute;
-  inset: -4%;
-  width: 108%;
-  height: 108%;
+  inset: -2%;
+  width: 104%;
+  height: 104%;
   max-width: none;
   object-fit: cover;
-  object-position: 50% 24%;
-  filter: saturate(0.86) brightness(1.04) contrast(0.92);
+  object-position: 50% 28%;
+  filter: saturate(0.95) brightness(1.0) contrast(1.02);
 }
 
 .cinema-hero-veil {
   position: absolute;
   inset: 0;
   background: radial-gradient(
-      circle at 50% 48%,
-      rgba(245, 240, 231, 0.28) 0%,
-      rgba(245, 240, 231, 0.42) 60%,
-      rgba(245, 240, 231, 0.62) 100%
+      circle at 50% 50%,
+      rgba(36, 26, 17, 0.22) 0%,
+      rgba(245, 240, 231, 0.08) 58%,
+      rgba(245, 240, 231, 0.28) 100%
     ),
     linear-gradient(
       to bottom,
-      rgba(245, 240, 231, 0.68) 0%,
-      rgba(245, 240, 231, 0.08) 28%,
-      rgba(245, 240, 231, 0.14) 72%,
-      rgba(245, 240, 231, 0.56) 100%
+      rgba(245, 240, 231, 0.56) 0%,
+      rgba(245, 240, 231, 0.04) 24%,
+      rgba(245, 240, 231, 0.06) 76%,
+      rgba(245, 240, 231, 0.48) 100%
     );
   z-index: 2;
 }
