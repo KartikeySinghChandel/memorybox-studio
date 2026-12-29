@@ -12,6 +12,7 @@ import { PreWeddingPage } from './pages/PreWeddingPage';
 import { AboutPage } from './pages/AboutPage';
 import { TestimonialsPage } from './pages/TestimonialsPage';
 import { ContactPage } from './pages/ContactPage';
+import { ClientLoginPage } from './pages/ClientLoginPage';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -74,6 +75,7 @@ export default function App() {
           <Route path="/about" element={<AboutPage />} />
           <Route path="/testimonials" element={<TestimonialsPage />} />
           <Route path="/contact" element={<ContactPage />} />
+          <Route path="/client-login" element={<ClientLoginPage />} />
           <Route path="*" element={<HomePage />} />
         </Routes>
       </Layout>

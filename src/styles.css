@@ -1632,6 +1632,7 @@ button {
   border-bottom: 1px solid rgba(207, 185, 153, 0.48);
   color: var(--bronze);
   height: 78px;
+  gap: 24px;
 }
 
 .mg-wordmark {
@@ -1642,6 +1643,8 @@ button {
   font-size: 16px;
   letter-spacing: 0.14em;
   color: var(--bronze);
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .mg-wordmark-crest {
@@ -1667,13 +1670,14 @@ button {
 .mg-desktop-nav {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 20px;
   font-family: var(--sans);
-  font-size: 10px;
+  font-size: 9.5px;
   font-weight: 400;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
   color: #3d2c1e;
+  white-space: nowrap;
 }
 
 .mg-desktop-nav a {
@@ -2847,4 +2851,197 @@ button {
   .footer-bottom {
     justify-content: center;
   }
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   CLIENT LOGIN PAGE (Connected to Wedfare Client Portal)
+   ────────────────────────────────────────────────────────────────────────── */
+
+.client-login-page {
+  min-height: 100vh;
+}
+
+.client-login-wrap {
+  padding: 12px 24px clamp(84px, 8vw, 132px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.client-login-card {
+  width: 100%;
+  max-width: 520px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(32px, 5vw, 52px) clamp(24px, 4vw, 46px);
+  box-shadow: 0 24px 70px rgba(72, 51, 33, 0.08);
+}
+
+.client-login-crest {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.client-login-crest img {
+  width: 86px;
+  height: auto;
+}
+
+.client-login-field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 26px;
+}
+
+.client-login-field label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--sans);
+  font-size: 9.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--taupe);
+}
+
+.client-login-field input {
+  width: 100%;
+  font-family: var(--serif);
+  font-size: 21px;
+  letter-spacing: 0.08em;
+  color: var(--bronze);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 10px 0;
+  outline: none;
+  transition: border-color 0.35s ease;
+}
+
+.client-login-field input:focus {
+  border-bottom-color: var(--gold);
+}
+
+.client-pin-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.client-pin-wrap input {
+  padding-right: 36px;
+}
+
+.client-pin-toggle {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--taupe);
+  padding: 6px;
+  transition: color 0.3s ease;
+}
+
+.client-pin-toggle:hover {
+  color: var(--bronze);
+}
+
+.client-login-error {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 16px;
+  color: #8c2f23;
+  margin: -8px 0 20px;
+}
+
+.client-login-submit {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.client-login-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line-soft);
+  font-family: var(--sans);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--taupe);
+}
+
+.client-login-secure {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--gold);
+}
+
+.client-portal-direct {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--bronze);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 2px;
+}
+
+.client-portal-direct:hover {
+  color: var(--gold);
+  border-color: var(--gold);
+}
+
+.client-login-redirecting {
+  text-align: center;
+  padding: 20px 0 8px;
+}
+
+.client-login-spinner {
+  width: 34px;
+  height: 34px;
+  border: 1.5px solid var(--line-soft);
+  border-top-color: var(--gold);
+  border-radius: 50%;
+  margin: 0 auto 20px;
+  animation: clientSpin 0.9s linear infinite;
+}
+
+@keyframes clientSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.client-login-subnote {
+  font-size: 17px;
+  color: var(--bronze-soft);
+  margin: 12px auto 24px;
+}
+
+.client-login-help {
+  margin-top: 28px;
+  text-align: center;
+  font-size: 17px;
+  color: var(--bronze-soft);
+}
+
+.client-login-help a {
+  color: var(--bronze);
+  border-bottom: 1px solid var(--gold);
+  padding-bottom: 1px;
+}
+
+.client-login-help a:hover {
+  color: var(--gold);
 }

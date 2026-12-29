@@ -17,6 +17,7 @@ const NAV_ITEMS = [
   { to: '/pre-wedding', label: 'Pre-Wedding' },
   { to: '/testimonials', label: 'Testimonials' },
   { to: '/contact', label: 'Contact' },
+  { to: '/client-login', label: 'Client Login' },
 ];
 
 export function Layout({ children, soundOn, onToggleSound }: LayoutProps) {
