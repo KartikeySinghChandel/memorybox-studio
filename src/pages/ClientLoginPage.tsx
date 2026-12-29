@@ -1,8 +1,9 @@
 import { FormEvent, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Eye, EyeOff, KeyRound, Lock, ShieldCheck } from 'lucide-react';
+import { ArrowUpRight, Eye, EyeOff, KeyRound, Lock, QrCode, ShieldCheck } from 'lucide-react';
 import { BRAND } from '../data/siteData';
 import { HairlineArrow } from '../components/HairlineArrow';
+import { QrScannerModal } from '../components/QrScannerModal';
 import { usePageAnimations } from '../hooks/usePageAnimations';
 
 const WEDFARE_BASE_URL = 'https://wedfare.vercel.app';
@@ -15,8 +16,56 @@ export function ClientLoginPage() {
   const [error, setError] = useState('');
   const [redirecting, setRedirecting] = useState(false);
   const [targetUrl, setTargetUrl] = useState('');
+  const [qrOpen, setQrOpen] = useState(false);
 
   usePageAnimations(ref);
+
+  const openAlbumUrl = (url: string) => {
+    setTargetUrl(url);
+    setRedirecting(true);
+    window.setTimeout(() => {
+      window.location.href = url;
+    }, 800);
+  };
+
+  const handleQrDetected = (rawText: string) => {
+    setQrOpen(false);
+    setError('');
+    const text = rawText.trim();
+
+    // 1. Direct Wedfare / gallery URL (matches ClientQrModal output)
+    if (/^https?:\/\//i.test(text)) {
+      openAlbumUrl(text);
+      return;
+    }
+
+    // 2. JSON payload { code, pin }
+    if (text.startsWith('{')) {
+      try {
+        const parsed = JSON.parse(text) as { code?: string; pin?: string };
+        if (parsed.code) {
+          const cleanCode = String(parsed.code).trim().toUpperCase();
+          const cleanPin = parsed.pin ? String(parsed.pin).trim() : '';
+          setEventCode(cleanCode);
+          if (cleanPin) {
+            setPin(cleanPin);
+            openAlbumUrl(
+              `${WEDFARE_BASE_URL}/w/${encodeURIComponent(cleanCode)}?pin=${encodeURIComponent(cleanPin)}`
+            );
+            return;
+          }
+          return;
+        }
+      } catch {
+        // fall through to raw code
+      }
+    }
+
+    // 3. Raw Event Code (e.g. AARAV-2026)
+    const codeOnly = text.toUpperCase().replace(/\s+/g, '');
+    setEventCode(codeOnly);
+    openAlbumUrl(`${WEDFARE_BASE_URL}/w/${encodeURIComponent(codeOnly)}`);
+  };
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -149,6 +198,22 @@ export function ClientLoginPage() {
                 <HairlineArrow />
               </button>
 
+              <div className="client-login-divider" aria-hidden="true">
+                <span>or</span>
+              </div>
+
+              <button
+                type="button"
+                className="outline-button client-qr-btn"
+                onClick={() => {
+                  setError('');
+                  setQrOpen(true);
+                }}
+              >
+                <QrCode size={16} strokeWidth={1.4} />
+                Scan QR Code to Enter
+              </button>
+
               <div className="client-login-meta">
                 <span className="client-login-secure">
                   <ShieldCheck size={14} strokeWidth={1.4} />
@@ -173,6 +238,12 @@ export function ClientLoginPage() {
           <a href={BRAND.primaryPhoneTel}>{BRAND.phones[0]}</a>.
         </p>
       </section>
+
+      <QrScannerModal
+        open={qrOpen}
+        onClose={() => setQrOpen(false)}
+        onDetected={handleQrDetected}
+      />
     </div>
   );
 }

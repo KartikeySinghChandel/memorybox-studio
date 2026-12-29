@@ -3045,3 +3045,161 @@ button {
 .client-login-help a:hover {
   color: var(--gold);
 }
+
+/* ── QR Scanner Button & Modal (Client Login) ───────────────────────────── */
+.client-login-divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 18px 0;
+  color: var(--taupe);
+  font-family: var(--sans);
+  font-size: 9px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.client-login-divider::before,
+.client-login-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line-soft);
+}
+
+.client-qr-btn {
+  width: 100%;
+  justify-content: center;
+  gap: 12px;
+}
+
+.qr-modal-card {
+  width: 100%;
+  max-width: 440px;
+  background: var(--paper);
+  border: 1px solid var(--gold);
+  color: var(--bronze);
+  padding: 26px 24px 28px;
+  text-align: center;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.38);
+}
+
+.qr-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  text-align: left;
+  margin-bottom: 18px;
+}
+
+.qr-modal-title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1.1;
+  margin: 6px 0 0;
+  color: var(--bronze);
+}
+
+.qr-modal-close {
+  padding: 6px;
+  color: var(--taupe);
+  transition: color 0.3s ease;
+}
+
+.qr-modal-close:hover {
+  color: var(--bronze);
+}
+
+.qr-viewfinder-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-height: 320px;
+  background: #1b140d;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+
+.qr-reader-box {
+  width: 100%;
+  height: 100%;
+}
+
+.qr-reader-box video {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+}
+
+.qr-corner {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-color: var(--gold);
+  border-style: solid;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.qr-corner--tl {
+  top: 18px;
+  left: 18px;
+  border-width: 2px 0 0 2px;
+}
+
+.qr-corner--tr {
+  top: 18px;
+  right: 18px;
+  border-width: 2px 2px 0 0;
+}
+
+.qr-corner--bl {
+  bottom: 18px;
+  left: 18px;
+  border-width: 0 0 2px 2px;
+}
+
+.qr-corner--br {
+  bottom: 18px;
+  right: 18px;
+  border-width: 0 2px 2px 0;
+}
+
+.qr-status-overlay {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--ivory);
+  font-family: var(--sans);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  background: rgba(27, 20, 13, 0.72);
+  z-index: 2;
+}
+
+.qr-modal-error {
+  margin: 14px 0 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 15px;
+  color: #8c2f23;
+}
+
+.qr-modal-hint {
+  margin: 14px 0 18px;
+  font-size: 15.5px;
+  line-height: 1.5;
+  color: var(--bronze-soft);
+}
+
+.qr-upload-btn {
+  width: 100%;
+  justify-content: center;
+  gap: 10px;
+}
