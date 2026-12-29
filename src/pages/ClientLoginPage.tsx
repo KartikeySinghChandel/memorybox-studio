@@ -83,7 +83,7 @@ export function ClientLoginPage() {
       return;
     }
 
-    const albumUrl = `${WEDFARE_BASE_URL}/w/${encodeURIComponent(cleanCode)}?pin=${encodeURIComponent(cleanPin)}`;
+    const albumUrl = `${WEDFARE_BASE_URL}/client?code=${encodeURIComponent(cleanCode)}&pin=${encodeURIComponent(cleanPin)}`;
     setTargetUrl(albumUrl);
     setRedirecting(true);
 
